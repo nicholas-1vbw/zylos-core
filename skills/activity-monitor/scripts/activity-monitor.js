@@ -431,7 +431,7 @@ function enqueueStartupControl() {
     'enqueue',
     '--content', content,
     '--priority', '3',
-    '--require-idle',
+    '--block-queue-until-idle',
     '--available-in', '3',
     '--no-ack-suffix'
   ]);
@@ -1034,7 +1034,7 @@ function sendUsageNotification(message) {
     'enqueue',
     '--content', content,
     '--priority', '1',
-    '--require-idle',
+    '--block-queue-until-idle',
     '--available-in', '5'
   ]);
   if (result.ok) {

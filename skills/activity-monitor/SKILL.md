@@ -167,8 +167,8 @@ Event-driven context monitoring via Claude Code's statusLine feature, replacing 
 - **Status file**: Writes `~/zylos/activity-monitor/statusline.json` with full context data (used_percentage, remaining_percentage, cost, session_id)
 - **Threshold**: Triggers new-session handoff when `used_percentage >= 70%`
 - **Cooldown**: 10 minutes between triggers (state in `~/zylos/activity-monitor/context-monitor-state.json`)
-- **Delivery**: Enqueues via C4 control queue with priority 1, no require-idle — ensures the trigger reaches Claude even during long tasks
-- **Two-stage design**: The trigger message instructs Claude to start the new-session handoff flow; the actual `/clear` is gated by require-idle in the new-session skill's final step
+- **Delivery**: Enqueues via C4 control queue with priority 1, no block-queue-until-idle — ensures the trigger reaches Claude even during long tasks
+- **Two-stage design**: The trigger message instructs Claude to start the new-session handoff flow; the actual `/clear` is gated by block-queue-until-idle in the new-session skill's final step
 - **Log**: `~/zylos/activity-monitor/context-monitor.log`
 
 The `check-context` skill remains available for manual on-demand context checks.
